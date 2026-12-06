@@ -307,7 +307,7 @@ details.qa .a p { margin: 0 0 8px; }
 }
 
 @media print {
-  .site-header, .site-footer, .tabs, .result-actions, .support, .no-print, .hero, .chips { display: none !important; }
+  .site-header, .site-footer, .tabs, .result-actions, .support, .no-print, .hero, .chips, .section { display: none !important; }
   body { background: #fff; }
   .calc { padding: 0; }
   .grid { display: block; }
