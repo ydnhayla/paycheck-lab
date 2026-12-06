@@ -76,7 +76,7 @@
 
     var rows = [
       [t('세전 월급', 'Gross monthly pay'), won(r.grossMonthly), ''],
-      [t('월 식대(비과세)', 'Meal allowance (tax-free)'), '-' + won(r.meal), 'muted'],
+      [t('과세 대상 월 보수 (식대 ' + won(r.meal) + '원 제외)', 'Taxable pay (meal allowance of ' + won(r.meal) + ' KRW excluded)'), won(r.taxableMonthly), 'muted'],
       [t('국민연금 (4.75%)', 'National pension (4.75%)'), '-' + won(r.insurance.pension), 'deduct'],
       [t('건강보험 (3.595%)', 'Health insurance (3.595%)'), '-' + won(r.insurance.health), 'deduct'],
       [t('장기요양보험', 'Long-term care'), '-' + won(r.insurance.ltci), 'deduct'],
@@ -97,7 +97,7 @@
       html += '<tr' + (row[2] ? ' class="' + row[2] + '"' : '') + '><th>' + row[0] + '</th><td>' + row[1] + '</td></tr>';
     });
 
-    html += '<tr class="muted"><th>' + t('과세 대상 월 보수', 'Taxable monthly pay') + '</th><td>' + won(r.taxableMonthly) + '</td></tr>' +
+    html += '<tr class="muted"><th>' + t('공제 합계', 'Total deductions') + '</th><td>' + won(r.deductionMonthly) + '</td></tr>' +
       '<tr class="total"><th>' + t('실수령액', 'Take-home') + '</th><td>' + won(r.netMonthly) + '</td></tr>' +
       '</tbody></table>' +
       '<div class="pill-row">' +
@@ -381,6 +381,7 @@
     if ($('#lv-asof') && !$('#lv-asof').value) $('#lv-asof').value = todayISO();
 
     loadState();
+    $$('input.money').forEach(formatMoneyInput);
     if (savedLang === 'en') window.I18N.applyLang('en');
     renderAll();
 

@@ -91,6 +91,13 @@
     supTitle: 'Want the exact rules behind the numbers?',
     supText: 'The 2026 rate table, the order of deductions and common mistakes are laid out in the guide.',
     supBtn: 'Read the guide',
+    supGum: 'See the maker’s other tools →',
+
+    netTitle: 'What is take-home pay?',
+    netSub: 'What sits between your gross salary and the money in your account',
+    netP1: 'Take-home pay is your gross pay minus the employee share of Korea’s four social insurances and income tax (plus local income tax). In 2026 the employee share of social insurance is about 9.72% of monthly pay (national pension 4.75%, health 3.595%, long-term care 0.4724%, employment 0.9%), with income tax and local income tax on top.',
+    netP2: 'The higher the salary, the higher the deduction rate: roughly 10% in the 30-million-won range and about 22% above 100 million won. National pension premiums stop growing once monthly pay passes the cap (6.59 million won from July 2026 to June 2027), and income tax follows progressive brackets.',
+    netP3: 'Your exact amount depends on your company’s tax-free allowances and your declared dependents. Enter your salary above to see 2026 net pay and the full breakdown.',
 
     footNote: '<strong>Basis:</strong> 2026 social insurance rates, the Income Tax Act and the Labor Standards Act. Results are estimates for reference only and have no legal effect. Your payslip and company rules decide the actual amount.',
     won: 'KRW',
