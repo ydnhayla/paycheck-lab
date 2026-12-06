@@ -301,9 +301,17 @@ details.qa .a p { margin: 0 0 8px; }
   .hero { padding: 28px 0 18px; }
   .card { padding: 18px; }
   .row2 { grid-template-columns: 1fr; }
-  .tabs { border-radius: 12px; }
   .tab { padding: 10px 12px; font-size: 13.5px; }
   .prose { padding: 18px; }
+}
+
+@media (max-width: 560px) {
+  .tabs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    overflow: visible; border-radius: 12px;
+  }
+  .tab { padding: 10px 6px; font-size: 13px; }
+  .tab .t-emoji { margin-right: 4px; }
 }
 
 @media print {
