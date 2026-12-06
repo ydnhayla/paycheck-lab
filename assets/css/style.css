@@ -307,11 +307,14 @@ details.qa .a p { margin: 0 0 8px; }
 }
 
 @media print {
-  .site-header, .site-footer, .tabs, .result-actions, .support, .no-print, .hero .chips { display: none !important; }
+  .site-header, .site-footer, .tabs, .result-actions, .support, .no-print, .hero, .chips { display: none !important; }
   body { background: #fff; }
-  .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+  .calc { padding: 0; }
   .grid { display: block; }
   .panel { display: none !important; }
   .panel.is-active { display: block !important; }
+  .calc form.card { display: none !important; }
+  .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
   .result { position: static; }
+  .result .big { font-size: 34px; }
 }
