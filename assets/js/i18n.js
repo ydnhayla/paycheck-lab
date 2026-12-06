@@ -1,0 +1,145 @@
+/* 월급계산소 언어 전환 (한국어 / English)
+   한국어 문구는 HTML에 그대로 두고, English 사전만 여기서 관리합니다. */
+(function (global) {
+  'use strict';
+
+  var EN = {
+    brand: 'Paycheck Lab',
+    navCalc: 'Calculator',
+    navGuide: 'How it works',
+    navAbout: 'About',
+    navPrivacy: 'Privacy',
+
+    heroT1: '2026',
+    heroT2: 'Korean salary calculator',
+    heroT3: 'Net pay, severance, leave and 3.3% withholding',
+    heroLead: 'Enter your annual salary and see what actually lands in your account after Korean social insurance and income tax. Severance pay, annual leave days and freelance withholding are on the same page.',
+    chip1: '<b>2026</b> social insurance rates',
+    chip2: 'Nothing sent to a server',
+    chip3: 'Free, no sign-up',
+
+    tabSalary: 'Net pay',
+    tabSeverance: 'Severance',
+    tabLeave: 'Annual leave',
+    tabFreelance: 'Freelancer 3.3%',
+
+    salTitle: 'Take-home pay calculator',
+    salHint: 'Enter your gross annual salary to see social insurance and tax deductions.',
+    salAnnual: 'Gross annual salary',
+    salAnnualSub: 'Monthly figure is annual salary ÷ 12.',
+    salMeal: 'Monthly meal allowance (tax-free)',
+    salMealSub: 'Up to 200,000 KRW per month is tax-free',
+    salDep: 'Dependents (including yourself)',
+    salDepSub: '1.5 million KRW deduction per person per year',
+    reset: 'Reset',
+
+    sevTitle: 'Severance pay calculator',
+    sevHint: 'Calculates statutory severance from your hire date, leave date and last 3 months of wages.',
+    sevStart: 'Hire date',
+    sevEnd: 'Last working day',
+    sevPay: 'Total wages for the last 3 months (gross)',
+    sevPaySub: 'Base pay, allowances and bonuses actually paid in those 3 months',
+    sevBonus: 'Annual bonus total',
+    sevBonusSub: 'Only 3 months worth (×3/12) is counted',
+    sevLeave: 'Untaken leave pay in the last 3 months',
+    sevLeaveSub: 'Enter only if it was paid',
+
+    lvTitle: 'Annual leave calculator',
+    lvHint: 'Calculates leave days earned under the Korean Labor Standards Act.',
+    lvStart: 'Hire date',
+    lvAsOf: 'As of',
+    lvMethod: 'Method',
+    lvMethodA: 'Hire-date basis',
+    lvMethodB: 'Fiscal-year basis',
+    lvMethodSub: 'Fiscal-year rules differ by company policy.',
+    lvUsed: 'Leave days used',
+    lvWage: 'Daily ordinary wage',
+    lvWageSub: 'Used only for untaken leave pay',
+
+    frTitle: 'Freelancer withholding calculator',
+    frHint: 'See what you receive after 3.3% (or 8.8% for other income) is withheld.',
+    frAmount: 'Contract amount (gross)',
+    frType: 'Income type',
+    frTypeA: 'Business income 3.3%',
+    frTypeB: 'Other income 8.8%',
+    frTypeSub: 'Personal services such as design, translation and lecturing are usually business income (3.3%); manuscript and lecture fees are often other income (8.8%).',
+
+    tblTitle: 'Monthly take-home pay by salary (2026)',
+    tblSub: 'Assumes 1 dependent (yourself), a 200,000 KRW meal allowance and all four social insurances. Use the calculator above for your own numbers.',
+    tblAnnual: 'Gross annual salary',
+    tblMonthly: 'Monthly take-home',
+    tblYearly: 'Yearly take-home',
+    tblRate: 'Deduction rate',
+
+    faqTitle: 'Frequently asked questions',
+    faqSub: 'Worth checking before you read the numbers.',
+    q1: 'What are the 2026 social insurance rates?',
+    a1: 'National pension 9.5% in total (4.75% employee), health insurance 7.19% (3.595% employee), long-term care 13.14% of the health premium, and employment insurance 1.8% (0.9% employee). The employee share adds up to about 9.72% of monthly pay. The pension rate rose from 9% to 9.5% in 2026.',
+    q2: 'Why does the result differ slightly from my payslip?',
+    a2: 'Companies differ in tax-free allowances, dependents and bonus timing, and payroll uses the withholding table month by month. This calculator estimates a full year of income tax, divides it by 12 and applies 2026 rates, so a gap of tens of thousands of won is normal. Your payslip and year-end settlement are the authority.',
+    q3: 'How much of a meal allowance is tax-free?',
+    a3: 'Up to 200,000 KRW per month is excluded from income tax and social insurance. Any amount above that is taxable.',
+    q4: 'When am I entitled to severance pay?',
+    a4: 'If you worked at least 15 hours a week for one year or more continuously. The amount is 1-day average wage × 30 days × (days of service ÷ 365), and average wage includes regularly paid allowances and bonuses.',
+    q5: 'How many annual leave days do I get?',
+    a5: 'Under one year: 1 day for each month of full attendance (up to 11). After one year: 15 days. From the third year, 1 more day for every two years beyond the first, capped at 25 days.',
+    q6: 'How is the freelancer 3.3% settled?',
+    a6: '3% income tax and 0.3% local income tax are withheld when you are paid. It is a prepayment: you settle it in the May comprehensive income tax filing, and overpaid tax is refunded.',
+    q7: 'Where is my input stored?',
+    a7: 'Every calculation runs in your browser and nothing is sent to a server. Only your last inputs are kept in this browser, and the reset button clears them.',
+
+    supTitle: 'Want the exact rules behind the numbers?',
+    supText: 'The 2026 rate table, the order of deductions and common mistakes are laid out in the guide.',
+    supBtn: 'Read the guide',
+
+    footNote: '<strong>Basis:</strong> 2026 social insurance rates, the Income Tax Act and the Labor Standards Act. Results are estimates for reference only and have no legal effect. Your payslip and company rules decide the actual amount.',
+    won: 'KRW',
+    opt1: '1 (yourself)',
+    opt2: '2',
+    opt3: '3',
+    opt4: '4',
+    opt5: '5',
+    opt6: '6'
+  };
+
+  var current = 'ko';
+
+  function t(ko, en) { return current === 'en' && en ? en : ko; }
+
+  function applyLang(lang) {
+    current = lang === 'en' ? 'en' : 'ko';
+    try { localStorage.setItem('wg:lang', current); } catch (e) {}
+    var doc = document.documentElement;
+    doc.lang = current;
+
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (!el.getAttribute('data-ko')) el.setAttribute('data-ko', el.innerHTML);
+      var key = el.getAttribute('data-i18n');
+      el.innerHTML = (current === 'en' && EN[key]) ? EN[key] : el.getAttribute('data-ko');
+    }
+
+    var phs = document.querySelectorAll('[data-i18n-ph]');
+    for (var j = 0; j < phs.length; j++) {
+      var p = phs[j];
+      if (!p.getAttribute('data-ko-ph')) p.setAttribute('data-ko-ph', p.getAttribute('placeholder') || '');
+      var k = p.getAttribute('data-i18n-ph');
+      p.setAttribute('placeholder', (current === 'en' && EN[k]) ? EN[k] : p.getAttribute('data-ko-ph'));
+    }
+
+    var buttons = document.querySelectorAll('.lang-switch button');
+    for (var b = 0; b < buttons.length; b++) {
+      buttons[b].setAttribute('aria-pressed', buttons[b].getAttribute('data-lang') === current ? 'true' : 'false');
+    }
+
+    document.dispatchEvent(new CustomEvent('wg:lang', { detail: { lang: current } }));
+  }
+
+  global.I18N = {
+    t: t,
+    applyLang: applyLang,
+    get lang() { return current; },
+    dict: EN
+  };
+})(window);
