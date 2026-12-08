@@ -109,6 +109,8 @@
     rvS5: 'Team file-name conventions',
     rvN6: 'D-Day Keeper',
     rvS6: 'Gift cards and coupon expiry',
+    rvN7: 'Exit & Benefit Lab',
+    rvS7: 'Severance, tax and jobseeker benefits',
     rvMore: 'More',
     rvBlog: 'Blog · office automation notes',
     rvGum: 'Gumroad · prompts and templates',
