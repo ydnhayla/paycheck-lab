@@ -95,7 +95,7 @@
 
     rvEyebrow: 'Richard’s Practical & K-Heritage Universe',
     rvTitle: 'Practical tools that work well together',
-    rvDesc: 'Six free tools for everyday work, all made by hand. Everything runs inside your browser with no server round-trip, and there are no ads or tracking scripts.',
+    rvDesc: 'Eight free tools for everyday work, all made by hand. Everything runs inside your browser with no server round-trip, and there are no ads or tracking scripts.',
     rvHere: 'You are here',
     rvN1: 'Paycheck Lab',
     rvS1: 'Take-home pay, severance, leave',
@@ -111,6 +111,8 @@
     rvS6: 'Gift cards and coupon expiry',
     rvN7: 'Exit & Benefit Lab',
     rvS7: 'Severance, tax and jobseeker benefits',
+    rvN8: 'Year-End Tax Lab',
+    rvS8: 'Refund, deduction limits, December tips',
     rvMore: 'More',
     rvBlog: 'Blog · office automation notes',
     rvGum: 'Gumroad · prompts and templates',
